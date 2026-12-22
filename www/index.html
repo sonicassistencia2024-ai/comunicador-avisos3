@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comunicador de Avisos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Comunicador de Avisos</h1>
+    <p class="subtitle">Central de alertas — Windows (.exe) e Android (.apk)</p>
+
+    <form id="alert-form" class="card">
+      <label for="title">Título do aviso</label>
+      <input id="title" type="text" placeholder="Ex: Novo acionamento / Ocorrência" required />
+
+      <label for="message">Mensagem</label>
+      <textarea id="message" rows="4" placeholder="Digite o aviso..." required></textarea>
+
+      <button type="submit">Enviar e disparar notificação</button>
+    </form>
+
+    <section class="card">
+      <h2>Histórico de avisos</h2>
+      <ul id="history"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

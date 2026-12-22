@@ -31,8 +31,26 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Ensure Android platform exists
+      - name: Ensure web assets and Android platform exist
         run: |
+          if [ ! -f "www/index.html" ]; then
+            mkdir -p www
+            cat > www/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html lang="pt-BR">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Comunicador de Avisos</title>
+          </head>
+          <body style="font-family:sans-serif;background:#0f172a;color:#f8fafc;padding:24px;">
+            <h1>Comunicador de Avisos</h1>
+            <p>App Android compilado com Capacitor.</p>
+          </body>
+          </html>
+          EOF
+          fi
+
           if [ ! -d "android" ]; then
             npx cap add android
           fi
